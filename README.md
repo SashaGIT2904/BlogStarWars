@@ -1,73 +1,59 @@
-# WebApp Template with React JS
+# Star Wars Databank
 
+React app to explore Star Wars characters, planets and vehicles, and keep a list of favourites. The interface is in Spanish.
 
-Used by 4Geeks.com and 4Geeks Academy students, this template helps to bootstrap your first multi-page web applications by integrating with React latest version, vercel deployments and [Vite](https://4geeks.com/lesson/intro-to-vite-module-bundler) for bundling.
+[![CI](https://github.com/SashaGIT2904/BlogStarWars/actions/workflows/ci.yml/badge.svg)](https://github.com/SashaGIT2904/BlogStarWars/actions/workflows/ci.yml)
 
-### Getting stated:
+![Home page with a grid of character cards](docs/home.png)
 
-> 📦 Make sure you are using at least node version 20.
+**Built with:** React 18, React Router, React Bootstrap, Vite, Vitest and React Testing Library. Data comes from [swapi.tech](https://www.swapi.tech).
 
-1. Install the node package dependencies by typing: `$ npm install`
+## Features
 
-2. Create a .env file by typing `$ cp .env.example .env`
+- Lists of characters, planets and vehicles, each with a detail page.
+- Favourites that are still there after reloading.
+- Clear loading, error and not-found states, with a retry button.
+- Images with fallbacks: local file, remote file, then placeholder.
 
-3. Start coding! and the vite dev server with live reload by typing: `$ npm run start`
+## Run it locally
 
+You need Node.js 20 or later. No environment variables are required.
 
-### Styling
-
-You can update the `./index.css` or create new `.css` files and import them into your current css or js files depending on your needs.
-
-### Components
-
-Add more files into your `./src/components` or styles folder as you need them and import them into your current files as needed.
-
-💡Note: There is an example using the Context API inside `pages/demo.js`;
-
-### Pages
-
-Add more files into your `./js/pages` and import them in `./routes.jsx`.
-Each page must match at least one route inside `routes.jsx`
-
-### Centralized Store with useReducer
-
-This template comes with a centralized & general state that's shared with all pages and compoentes, we call it "the store".   
-
-The file `./src/store.js` has a default structure for the store, we encourage you to change it and adapt it to your data needs (for example, if you are doing a `Todo list` you will probably have a array of todos here).
-
-+ Learn [how the useReducer works](https://4geeks.com/lesson/optimize-react-components-usereducer).
-+ Read more about [implementing a global state with Context API](https://4geeks.com/lesson/context-api)
-+ Read more about [react hooks](https://content.breatheco.de/lesson/react-hooks-explained)
-
-The store `Provider` for this context is already set on `./src/main.jsx`. You can access the store from any component using the `useGlobalReducer` hook to get the `store` and `dispatcher`. Check `/views/demo.js` to see a demo. Here is a smaller sample:
-
-```jsx
-import useGlobalReducer from "./src/hooks/useGlobalReducer";
-
-const MyComponentSuper = () => {
-  //here you use the hook to get dispatcher and store
-  import { dispatch, store } = useGlobalReducer();
-
-  return <div>{/* you can use your actions or store inside the html */}</div>
-}
+```bash
+git clone https://github.com/SashaGIT2904/BlogStarWars.git
+cd BlogStarWars
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-## Publish your website!
+| Command | What it does |
+| :-- | :-- |
+| `npm test` | Runs the tests |
+| `npm run lint` | Checks the code with ESLint |
+| `npm run build` | Creates the production build |
 
-1. **Vercel:** The FREE recomended hosting provider is [vercel.com](https://vercel.com/), you can deploy in 1 minutes by typing the following 2 commands:
+## Structure
 
-Login (you need to have an account):
-```sh
-$ npm i vercel -g && vercel login
+```text
+src/
+  api/          the only code that knows the shape of SWAPI responses
+  context/      favourites: reducer, persistence and hook
+  components/   cards, lists, images and messages
+  pages/        home, detail, favourites and not found
+  test/         reducer and user flow tests
 ```
-Deploy:
-```sh
-$ vercel --prod
-```
-✎ Note: If you don't have an account just go to vercel.com, create a account and come back here.
 
-![Vercel example procedure to deploy](https://github.com/4GeeksAcademy/react-hello-webapp/blob/4b530ba091a981d3916cc6e960e370decaf2e234/docs/deploy.png?raw=true)
+## Design decisions
 
-## Contributors
+- **Context with a reducer instead of Redux.** The only shared state is one list, so a library would add more code than it saves.
+- **A favourite is identified by type and id together.** In SWAPI, character 1 and planet 1 are different things.
+- **Saved data is checked when it loads.** If `localStorage` is blocked or damaged, the app starts with no favourites instead of crashing.
+- **Requests are cancelled when you leave a page.** A slow response cannot replace the content of the next one.
 
-This template was built as part of the 4Geeks Academy [Coding Bootcamp](https://4geeksacademy.com/us/coding-bootcamp) by [Alejandro Sanchez](https://twitter.com/alesanchezr) and many other contributors. Find out more about our [Full Stack Developer Course](https://4geeksacademy.com/us/coding-bootcamps/part-time-full-stack-developer), [Data Science Bootcamp](https://4geeksacademy.com/us/coding-bootcamps/datascience-machine-learning) and [CyberSecurity Bootcamp](https://4geeksacademy.com/us/coding-bootcamps/cybersecurity).
+## Known limits
+
+Each list shows only the first page of results from the API. There is no search yet.
+
+---
+
+Started from the [4Geeks Academy React template](https://github.com/4GeeksAcademy/react-hello-webapp). Star Wars and its images belong to Lucasfilm; this is a non-commercial learning project.
