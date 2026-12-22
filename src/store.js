@@ -18,7 +18,7 @@ export const initialStore=()=>{
 
 export default function storeReducer(store, action = {}) {
   switch(action.type){
-    case 'add_task':
+    case 'add_task': {
 
       const { id,  color } = action.payload
 
@@ -26,6 +26,7 @@ export default function storeReducer(store, action = {}) {
         ...store,
         todos: store.todos.map((todo) => (todo.id === id ? { ...todo, background: color } : todo))
       };
+    }
     default:
       throw Error('Unknown action.');
   }    

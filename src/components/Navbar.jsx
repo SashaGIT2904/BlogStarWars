@@ -11,7 +11,7 @@ export default function AppNavbar() {
     <Navbar bg="dark" variant="dark" expand="lg">
       <Container>
         {/* Link a Home */}
-        <Navbar.Brand as={Link} to="/">SW Blog</Navbar.Brand>
+        <Navbar.Brand as={Link} to="/">Star Wars Databank</Navbar.Brand>
 
         {/* Link a Favoritos */}
         <Nav>

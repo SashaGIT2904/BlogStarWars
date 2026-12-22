@@ -1,51 +1,40 @@
-// Componente de tarjeta
-
-import { Card, Button } from "react-bootstrap";
+import PropTypes from "prop-types";
+import { Button, Card } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import { useStore } from "../context/StoreContext";
+import { useFavorite } from "../context/StoreContext";
 import SafeImg from "./SafeImg";
-// Función de renderizado de tarjeta.
-export default function EntityCard({ data, type: parentType }) {
-  const { state, dispatch } = useStore();
 
-
-  const type = parentType ?? data.type;
-
-  const name = data.name ?? data.properties?.name ?? "Unknown";
-
-  const isFav = state.favorites.some((f) => f.uid === data.uid && f.type === type);
-
-  // Añadir/Quitar favoritos
-  const toggleFav = () => {
-    dispatch({
-      type: isFav ? "REMOVE_FAV" : "ADD_FAV",
-      payload: { uid: data.uid, name, type },
-    });
-  };
+export default function EntityCard({ entity }) {
+  const { uid, name, type } = entity;
+  const [isFavorite, toggleFavorite] = useFavorite(entity);
 
   return (
-    <Card>
-      {/* Imagen de cabecera */}
-      <SafeImg type={type} uid={data.uid} alt={name} className="card-img-top" />
-
+    <Card className="entity-card">
+      <SafeImg type={type} uid={uid} alt={name} className="card-img-top" />
       <Card.Body>
-        <Card.Title>{name}</Card.Title>
-
-        {/* Botón de detalle */}
-        <Button as={Link} to={`/details/${type}/${data.uid}`} variant="primary" size="sm">
+        <Card.Title as="h3" className="h5">{name}</Card.Title>
+        <Button as={Link} to={`/details/${type}/${uid}`} variant="primary" size="sm">
           Ver detalle
         </Button>
-
-        {/* Botón de favoritos */}
         <Button
-          onClick={toggleFav}
-          variant={isFav ? "danger" : "outline-warning"}
+          onClick={toggleFavorite}
+          variant={isFavorite ? "warning" : "outline-warning"}
           size="sm"
           className="ms-2"
+          aria-pressed={isFavorite}
+          aria-label={`Favorito: ${name}`}
         >
-          {isFav ? "Quitar" : "Favorito"}
+          {isFavorite ? "Guardado" : "Favorito"}
         </Button>
       </Card.Body>
     </Card>
   );
 }
+
+EntityCard.propTypes = {
+  entity: PropTypes.shape({
+    uid: PropTypes.string.isRequired,
+    name: PropTypes.string.isRequired,
+    type: PropTypes.string.isRequired,
+  }).isRequired,
+};
